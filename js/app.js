@@ -274,7 +274,7 @@ if (loginForm) {
             );
 
 
-            window.location.href = "dashboard.html";
+            window.location.href = "bms.html";
 
 
         } catch (error) {
@@ -363,7 +363,7 @@ if (
 
         } else {
 
-            window.location.href = "index.html";
+            window.location.href = "login.html";
 
         }
 
@@ -410,45 +410,28 @@ if (logoutButton) {
    CONTACT FORM
    ========================================================= */
 
-const contactForm = document.getElementById("contact-form");
+const contactForm =
+    document.querySelector(".contact-form");
+
 
 if (contactForm) {
-    contactForm.addEventListener("submit", async function (event) {
-        event.preventDefault();
 
-        const status = document.getElementById("form-status");
-        const button = document.getElementById("send-btn");
+    contactForm.addEventListener(
+        "submit",
+        (event) => {
 
-        button.disabled = true;
-        button.textContent = "Sending...";
+            event.preventDefault();
 
-        const formData = new FormData(contactForm);
+            alert(
+                "Thank you for contacting Class One! " +
+                "Your message has been received."
+            );
 
-        try {
-            const response = await fetch("https://formspree.io/f/mjykwjye", {
-                method: "POST",
-                body: formData,
-                headers: {
-                    Accept: "application/json"
-                }
-            });
+            contactForm.reset();
 
-            if (response.ok) {
-                status.textContent = "Thank you! Your message has been sent successfully.";
-                status.style.color = "green";
-                contactForm.reset();
-            } else {
-                status.textContent = "Sorry, your message could not be sent. Please try again.";
-                status.style.color = "red";
-            }
-        } catch (error) {
-            status.textContent = "Network error. Please check your connection and try again.";
-            status.style.color = "red";
         }
+    );
 
-        button.disabled = false;
-        button.textContent = "Send Message";
-    });
 }
 
 

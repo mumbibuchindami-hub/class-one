@@ -5,20 +5,29 @@ rules_version = '2';
    Project: class-one-263aa
    =========================================================
 
-   The ClassOne website (js/app.js) reads, adds and deletes
-   documents in two collections: "sales" and "expenses".
+   The Business Management System (bms.html) is internal.
+   Only signed-in staff can read or write business records.
+   One exception: the staff list is readable so login.html can show
+   the team accounts on the sign-in screen. See the staff rule below.
 
-   These rules allow that only for users who are signed in
-   through Firebase Authentication (login.html / signup.html).
-   Signed-out visitors and anyone else get nothing.
+   Collections:
+     sales, expenses, products, suppliers, purchases,
+     stockMoves, activityLogs  - signed-in read/write
+     staff                     - signed-in read/write
+     settings/app              - signed-in read/write
+
+   NOTE: these rules check "is signed in", not "is an owner".
+   Role permissions are enforced in the browser for now.
+   Tighten staff/settings writes to owner-only in a later step
+   (compare request.auth.uid against a staff document with
+   role == "owner").
 
    HOW TO PUBLISH (no command line needed):
    1. Open https://console.firebase.google.com/
    2. Select the project "class-one-263aa".
    3. Left menu: Build -> Firestore Database.
    4. Open the "Rules" tab.
-   5. Select everything in the editor and replace it with the
-      rule block below (the part starting at "service").
+   5. Select everything in the editor and replace it with this file.
    6. Click "Publish". Changes apply within a few seconds.
    ========================================================= */
 
@@ -30,15 +39,56 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
-    // Sales records: the app reads the table, adds a sale and deletes a sale.
-    // It never edits an existing sale, so update is left denied.
+    // Sales: read the table, add, edit (stock changes) and delete.
     match /sales/{saleId} {
-      allow read, create, delete: if request.auth != null;
+      allow read, create, update, delete: if request.auth != null;
     }
 
-    // Expenses: same pattern - read the table, add, delete.
+    // Expenses: read, add, edit and delete.
     match /expenses/{expenseId} {
-      allow read, create, delete: if request.auth != null;
+      allow read, create, update, delete: if request.auth != null;
+    }
+
+    // Product catalogue: read, add, edit and delete.
+    match /products/{productId} {
+      allow read, create, update, delete: if request.auth != null;
+    }
+
+    // Suppliers: read, add, edit and delete.
+    match /suppliers/{supplierId} {
+      allow read, create, update, delete: if request.auth != null;
+    }
+
+    // Staff roles and invites.
+    // Read is open on purpose: the sign-in page lists the team accounts so
+    // a person can pick their name instead of typing an email. The list
+    // shows name, role and email only. Passwords are still required.
+    // To stop that list, change "allow read: if true" back to
+    // "allow read: if request.auth != null"; the sign-in page then asks
+    // people to type their email.
+    match /staff/{staffId} {
+      allow read: if true;
+      allow create, update, delete: if request.auth != null;
+    }
+
+    // Restocking records.
+    match /purchases/{purchaseId} {
+      allow read, create, update, delete: if request.auth != null;
+    }
+
+    // Every stock movement (in, out, damage, adjustment).
+    match /stockMoves/{moveId} {
+      allow read, create, update, delete: if request.auth != null;
+    }
+
+    // Activity trail.
+    match /activityLogs/{logId} {
+      allow read, create, update, delete: if request.auth != null;
+    }
+
+    // Business settings: one document, settings/app.
+    match /settings/{docId} {
+      allow read, create, update, delete: if request.auth != null;
     }
   }
 }
