@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Class One</title>
+  <link rel="stylesheet" href="style.css">
+  
+
+  
+</head>
+<body>
+
+<header class="navbar">
+  <a href="#home" class="brand">
+    <img src="class-one-logo.png" alt="Class One logo">
+  </a>
+
+  <nav>
+    <a class="active" href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#products">Products</a>
+    <a href="#services">Services</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+    <a href="./sales.html" class="sales-link">
+   <strong> <span class="sales-icon">🛒</span>
+    Sales</strong>
+</a>
+ <a href="login.html" class="login-link">Logout</a>
+  </nav>
+
+  <div class="search">
+    <input type="text" placeholder="Type to Search" id="searchBox">
+    <span>⌕</span>
+  </div>
+
+
+
+</header>
+
+<main>
+<section id="home" class="hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="welcome"><span></span> WELCOME TO <span></span></div>
+    <h1>Class One</h1>
+    <h2>Stationery for a Brighter Future</h2>
+    <p>Your one-stop shop for quality stationery, school supplies,<br>
+       office essentials and more. We provide the tools you need<br>
+       to learn, work and achieve your goals.</p>
+    <a class="btn" href="#products">Shop Now <b>→</b></a>
+
+    <div class="features">
+      <div><strong>♢</strong><span>Quality<br>Products</span></div>
+      <div><strong>▣</strong><span>Fast & Reliable<br>Service</span></div>
+      <div><strong>✓</strong><span>Affordable<br>Prices</span></div>
+      <div><strong>☺</strong><span>Customer<br>Satisfaction</span></div>
+    </div>
+  </div>
+
+  <div class="hero-side">
+    <div class="tagline">Stationery<br>makes<br>ideas happen</div>
+    <div class="stationery-art">
+      <div class="pens">✎ ✎ ✎ ✎ ✎</div>
+      <div class="notebooks"></div>
+      <div class="sticky">■<br>■<br>■</div>
+    </div>
+  </div>
+</section>
+
+<section class="categories">
+  <a href="#products">📖 <span>School Supplies</span></a>
+  <a href="#products">▱ <span>Office Supplies</span></a>
+  <a href="#products">◉ <span>Art & Craft</span></a>
+  <a href="#products">✎ <span>Writing Instruments</span></a>
+  <a href="#products">▤ <span>Notebooks</span></a>
+</section>
+
+<section id="about" class="about-section">
+
+  <div class="about-content">
+    <div class="about-label">ABOUT US</div>
+
+    <h2>Helping You <span>Learn, Work & Create</span></h2>
+
+    <p class="about-intro">
+      Welcome to Class One, your trusted destination for quality stationery
+      and office supplies. We are committed to providing products that make
+      learning, working and creating easier.
+    </p>
+
+    <p>
+      From school supplies and notebooks to writing instruments, office
+      essentials and art materials, we aim to provide a wide range of useful
+      products at affordable prices while giving every customer friendly and
+      reliable service.
+    </p>
+
+    <a href="#products" class="about-btn">Explore Our Products →</a>
+  </div>
+
+  <div class="about-cards">
+
+    <div class="about-card">
+      <div class="about-icon">📚</div>
+      <h3>Quality Products</h3>
+      <p>We provide dependable stationery and supplies for school, office and everyday use.</p>
+    </div>
+
+    <div class="about-card">
+      <div class="about-icon">💰</div>
+      <h3>Affordable Prices</h3>
+      <p>We work to give our customers quality products at prices that offer great value.</p>
+    </div>
+
+    <div class="about-card">
+      <div class="about-icon">🤝</div>
+      <h3>Customer Service</h3>
+      <p>Our goal is to make every customer's experience simple, friendly and reliable.</p>
+    </div>
+
+  </div>
+
+</section>
+
+
+<section id="products" class="products-section">
+
+  <div class="products-heading">
+    <div class="about-label">OUR PRODUCTS</div>
+    <h2>Quality Stationery <span>For Everyone</span></h2>
+    <p>
+      Explore our range of stationery and office essentials,
+      carefully selected for school, work and everyday needs.
+    </p>
+  </div>
+
+  <div class="product-grid">
+
+    <div class="product-card">
+      <div class="product-image">📓</div>
+      <div class="product-info">
+        <span class="product-category">School Supplies</span>
+        <h3>Exercise Notebooks</h3>
+        <p>Quality notebooks for school, study and everyday writing.</p>
+        <div class="product-bottom">
+          <strong>K25.00</strong>
+          <button class="add-to-cart" type="button" data-name="Exercise Notebooks" data-price="25">
+    Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-image">🖊️</div>
+      <div class="product-info">
+        <span class="product-category">Writing</span>
+        <h3>Ballpoint Pens</h3>
+        <p>Smooth-writing pens suitable for school and office work.</p>
+        <div class="product-bottom">
+          <strong>K5.00</strong>
+          <button class="add-to-cart" type="button" data-name="Ballpoint Pens" data-price="5">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-image">✏️</div>
+      <div class="product-info">
+        <span class="product-category">Writing</span>
+        <h3>Pencils</h3>
+        <p>Reliable pencils for writing, drawing and schoolwork.</p>
+        <div class="product-bottom">
+          <strong>K3.00</strong>
+          <button class="add-to-cart" type="button" data-name="Pencils" data-price="3">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-image">📁</div>
+      <div class="product-info">
+        <span class="product-category">Office</span>
+        <h3>Large Files </h3>
+        <p>Keep your documents organised, protected and easy to find.</p>
+        <div class="product-bottom">
+          <strong>K50.00</strong>
+          <button class="add-to-cart" type="button" data-name="Large Files" data-price="50">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-image">📄</div>
+      <div class="product-info">
+        <span class="product-category">Office</span>
+        <h3>Ream of Paper</h3>
+        <p>Quality paper for printing, school projects and office work.</p>
+        <div class="product-bottom">
+          <strong>K150.00</strong>
+          <button class="add-to-cart" type="button" data-name="Ream of Paper" data-price="150">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-image">🎨</div>
+      <div class="product-info">
+        <span class="product-category">Art & Craft</span>
+        <h3>Art Supplies</h3>
+        <p>Creative materials for drawing, colouring and school projects.</p>
+        <div class="product-bottom">
+          <strong>K25.00</strong>
+          <button class="add-to-cart" type="button" data-name="Art Supplies" data-price="25">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-image">📏</div>
+      <div class="product-info">
+        <span class="product-category">School Supplies</span>
+        <h3>Geometry Sets</h3>
+        <p>Essential tools for mathematics, geometry and technical work.</p>
+        <div class="product-bottom">
+          <strong>K25.00</strong>
+          <button class="add-to-cart" type="button" data-name="Geometry Sets" data-price="25">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-image">🎒</div>
+      <div class="product-info">
+        <span class="product-category">School Supplies</span>
+        <h3>School Essentials</h3>
+        <p>Everything students need to stay prepared and organised.</p>
+        <div class="product-bottom">
+          <strong>K200.00</strong>
+          <button class="add-to-cart" type="button" data-name="School Essentials" data-price="200">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+
+<section id="services" class="services-section">
+
+  <div class="services-heading">
+    <div class="about-label">WHAT WE OFFER</div>
+    <h2>Our <span>Services</span></h2>
+    <p>
+      At Class One, we provide reliable stationery solutions for students,
+      schools, offices, businesses and individuals.
+    </p>
+  </div>
+
+  <div class="services-grid">
+
+    <div class="service-card">
+      <div class="service-number">01</div>
+      <div class="service-icon">📚</div>
+      <h3>School Supplies</h3>
+      <p>
+        We supply essential stationery and learning materials to help
+        students stay prepared for school.
+      </p>
+      <a href="#contact">Learn More →</a>
+    </div>
+
+    <div class="service-card">
+      <div class="service-number">02</div>
+      <div class="service-icon">💼</div>
+      <h3>Office Supplies</h3>
+      <p>
+        Find everyday office essentials including paper, files, pens,
+        folders and other workplace supplies.
+      </p>
+      <a href="#contact">Learn More →</a>
+    </div>
+
+    <div class="service-card">
+      <div class="service-number">03</div>
+      <div class="service-icon">🎨</div>
+      <h3>Art & Craft Supplies</h3>
+      <p>
+        Creative materials for drawing, colouring, school projects,
+        crafts and other creative activities.
+      </p>
+      <a href="#contact">Learn More →</a>
+    </div>
+
+    <div class="service-card">
+      <div class="service-number">04</div>
+      <div class="service-icon">🛍️</div>
+      <h3>Bulk Orders</h3>
+      <p>
+        Need stationery in larger quantities? Contact us for bulk
+        stationery and supply orders.
+      </p>
+      <a href="#contact">Learn More →</a>
+    </div>
+
+    <div class="service-card">
+      <div class="service-number">05</div>
+      <div class="service-icon">📦</div>
+      <h3>Stationery Supply</h3>
+      <p>
+        We provide a range of stationery products for individuals,
+        schools, offices and organisations.
+      </p>
+      <a href="#contact">Learn More →</a>
+    </div>
+
+    <div class="service-card">
+      <div class="service-number">06</div>
+      <div class="service-icon">🤝</div>
+      <h3>Customer Support</h3>
+      <p>
+        Our team is ready to help customers find the right products
+        for their stationery needs.
+      </p>
+      <a href="#contact">Contact Us →</a>
+    </div>
+
+    <div class="service-card">
+      <div class="service-number">07</div>
+      <div class="service-icon">📞</div>
+      <h3>ZRA Services</h3>
+      <p>
+        Our team is ready to help.
+      </p>
+      <a href="#contact">Contact Us →</a>
+    </div>
+
+  </div>
+
+</section>
+
+<section id="gallery" class="gallery-section">
+
+  <div class="gallery-heading">
+    <div class="about-label">OUR GALLERY</div>
+    <h2>Explore Our <span>Products</span></h2>
+    <p>
+      Take a look at some of the stationery, school supplies, office
+      essentials and creative materials available at Class One.
+    </p>
+  </div>
+
+  <div class="gallery-grid">
+
+    <div class="gallery-item">
+      <img src="images/notebooks.jpeg" alt="Notebooks and exercise books">
+      <div class="gallery-overlay">
+        <span>School Supplies</span>
+        <h3>Notebooks</h3>
+      </div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="images/pens & pencils.jpeg" alt="Pens and writing supplies">
+      <div class="gallery-overlay">
+        <span>Writing</span>
+        <h3>Pens & Pencils</h3>
+      </div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="images/office essentials.jpeg" alt="Office stationery">
+      <div class="gallery-overlay">
+        <span>Office</span>
+        <h3>Office Essentials</h3>
+      </div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="images/art supplies.jpeg" alt="Art and craft supplies">
+      <div class="gallery-overlay">
+        <span>Creative</span>
+        <h3>Art Supplies</h3>
+      </div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="images/files & folders.jpeg" alt="Files and folders">
+      <div class="gallery-overlay">
+        <span>Organisation</span>
+        <h3>Files & Folders</h3>
+      </div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="images/school essentials.jpeg" alt="School stationery">
+      <div class="gallery-overlay">
+        <span>Education</span>
+        <h3>School Essentials</h3>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+
+<section id="contact" class="contact-section">
+
+  <div class="contact-heading">
+    <div class="about-label">GET IN TOUCH</div>
+    <h2>Contact <span>Class One</span></h2>
+    <p>
+      Have a question, need stationery supplies, or want to place an order?
+      Get in touch with us and our team will be happy to assist you.
+    </p>
+  </div>
+
+  <div class="contact-container">
+
+    <!-- Contact Information -->
+    <div class="contact-info">
+
+      <div class="contact-card">
+        <div class="contact-icon">📍</div>
+        <div>
+          <h3>Our Location</h3>
+          <p>Class One Stationery</p>
+          <p>Mkushi New Market, Zambia</p>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-icon">📞</div>
+        <div>
+          <h3>Phone</h3>
+          <p>+260572116599 / +260769555440</p>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <h3>Email</h3>
+          <p>mumbibuchindami@gmail.com</p>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-icon">🕒</div>
+        <div>
+          <h3>Opening Hours</h3>
+          <p>Monday – Saturday</p>
+          <p>08:00 – 18:00</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Contact Form -->
+    <form action="https://formspree.io/f/mjykwjye" method="POST" class="contact-form">
+
+    <div class="form-group">
+        <label for="name">Your Name</label>
+        <input 
+            type="text" 
+            id="name" 
+            name="name" 
+            placeholder="Enter your name"
+            required
+        >
+    </div>
+
+    <div class="form-group">
+        <label for="email">Your Email</label>
+        <input 
+            type="email" 
+            id="email" 
+            name="email" 
+            placeholder="Enter your email"
+            required
+        >
+    </div>
+
+    <div class="form-group">
+        <label for="subject">Subject</label>
+        <input 
+            type="text" 
+            id="subject" 
+            name="subject" 
+            placeholder="Enter subject"
+            required
+        >
+    </div>
+
+    <div class="form-group">
+        <label for="message">Message</label>
+        <textarea 
+            id="message" 
+            name="message" 
+            rows="6"
+            placeholder="Write your message here..."
+            required
+        ></textarea>
+    </div>
+
+    <button type="submit" class="send-btn">
+        Send Message
+    </button>
+
+</form>
+
+  </div>
+
+</section>
+
+<section class="team-section">
+
+  <div class="team-heading">
+    <div class="about-label">OUR TEAM</div>
+    <h2>Meet Our <span>Team</span></h2>
+    <p>
+      Meet the people behind Class One who work together to provide quality
+      products and reliable service to our customers.
+    </p>
+  </div>
+
+  <!-- Owner -->
+
+  <div class="owner-card">
+
+    <div class="owner-image">
+      <img src="images/james mumbi.jpeg" alt="Mr. James Mumbi">
+    </div>
+
+    <div class="owner-info">
+      <div class="team-label">FOUNDER & OWNER</div>
+      <h3>Mr. James Mumbi</h3>
+      <p>
+        Founder and owner of Class One, dedicated to building a reliable
+        stationery business that serves students, schools, offices and
+        the wider community.
+      </p>
+    </div>
+
+  </div>
+
+
+  <!-- Staff Members -->
+
+  <div class="staff-grid">
+
+    <div class="staff-card">
+      <img src="images/yvonne ndashe.jpeg" alt="Yvonne Ndashe">
+      <div class="staff-info">
+        <h3>Yvonne Ndashe</h3>
+        <p>Staff Member</p>
+      </div>
+    </div>
+
+    <div class="staff-card">
+      <img src="images/timmy tembo.jpeg" alt="Timmy Tembo">
+      <div class="staff-info">
+        <h3>Timmy Tembo</h3>
+        <p>Staff Member</p>
+      </div>
+    </div>
+
+    <div class="staff-card">
+      <img src="images/enerst ndashe.jpeg" alt="Enerst Ndashe">
+      <div class="staff-info">
+        <h3>Enerst Ndashe</h3>
+        <p>Staff Member</p>
+      </div>
+    </div>
+
+    <div class="staff-card">
+      <img src="images/buchindami mumbi.jpeg" alt="Buchindami Mumbi">
+      <div class="staff-info">
+        <h3>Buchindami Mumbi</h3>
+        <p>Staff Member</p>
+      </div>
+    </div>
+
+    <div class="staff-card">
+      <img src="images/ednah mulenga.jpeg" alt="Ednah Mulenga">
+      <div class="staff-info">
+        <h3>Ednah Mulenga</h3>
+        <p>Staff Member</p>
+      </div>
+    </div>
+
+    <div class="staff-card">
+      <img src="images/enerst sichinga.jpeg" alt="Enerst Sichinga">
+      <div class="staff-info">
+        <h3>Enerst Sichinga</h3>
+        <p>Staff Member</p>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+
+</main>
+
+<footer>© 2026 Class One. All rights reserved.</footer>
+
+<script>
+const searchBox = document.getElementById("searchBox");
+searchBox.addEventListener("keydown", function(e) {
+  if (e.key === "Enter") {
+    const q = this.value.trim().toLowerCase();
+    if (q) {
+      alert("Search for: " + q);
+    }
+  }
+});
+</script>
+
+<script type="module" src="js/app.js"></script>
+
+</body>
+</html>

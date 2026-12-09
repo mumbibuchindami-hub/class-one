@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Sign in | Class One</title>
+  <meta name="robots" content="noindex, nofollow">
+
+  <link rel="stylesheet" href="css/bms.css">
+
+  <style>
+    /* ============================================================
+       SIGN IN PAGE — same colours and type as the business system
+       ============================================================ */
+
+    body.auth-page {
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .auth-shell {
+      display: grid;
+      grid-template-columns: 380px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    /* ---------- LEFT BRAND PANEL ---------- */
+
+    .auth-brand {
+      background: linear-gradient(160deg, #1c2129 0%, #2b323d 100%);
+      color: #cfd5df;
+      padding: 40px 34px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .auth-brand-mark {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--orange);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: .02em;
+    }
+
+    .auth-brand h1 {
+      color: #fff;
+      font-size: 21px;
+      margin-top: 18px;
+    }
+
+    .auth-brand-sub {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: #8b95a5;
+      margin-top: 6px;
+    }
+
+    .auth-brand-list {
+      list-style: none;
+      margin: 32px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .auth-brand-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #c3cad5;
+    }
+
+    .auth-brand-list li::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--orange);
+      margin-top: 7px;
+      flex: 0 0 auto;
+    }
+
+    .auth-brand-foot {
+      margin-top: auto;
+      padding-top: 28px;
+      font-size: 11.5px;
+      color: #6d7787;
+    }
+
+    /* ---------- RIGHT FORM PANEL ---------- */
+
+    .auth-main {
+      display: grid;
+      place-items: center;
+      padding: 40px 24px;
+      background:
+        radial-gradient(900px 400px at 85% -10%, var(--orange-soft) 0%, rgba(255, 255, 255, 0) 70%),
+        var(--bg);
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 30px 28px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .auth-card h2 {
+      font-size: 21px;
+    }
+
+    .auth-card-sub {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--text-2);
+    }
+
+    .auth-step {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 22px;
+      margin-bottom: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      color: var(--text-3);
+    }
+
+    .auth-step span {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--orange-soft);
+      color: var(--orange-dark);
+      border: 1px solid var(--orange-line);
+      display: grid;
+      place-items: center;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .auth-step::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    /* ---------- ACCOUNT PICKER ---------- */
+
+    .account-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 246px;
+      overflow-y: auto;
+      padding: 2px;
+      margin: 0 -2px;
+    }
+
+    .account-card {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 1px solid var(--line-strong);
+      border-radius: 11px;
+      padding: 9px 11px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color .14s, background .14s, box-shadow .14s;
+    }
+
+    .account-card:hover {
+      border-color: var(--orange-line);
+      background: var(--orange-soft);
+    }
+
+    .account-card[aria-pressed="true"] {
+      border-color: var(--orange);
+      background: var(--orange-soft);
+      box-shadow: 0 0 0 3px rgba(249, 115, 22, .14);
+    }
+
+    .account-avatar {
+      width: 36px;
+      height: 36px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: var(--charcoal);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+
+    .account-card[aria-pressed="true"] .account-avatar {
+      background: var(--orange);
+    }
+
+    .account-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      line-height: 1.35;
+    }
+
+    .account-text strong {
+      font-size: 13.5px;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .account-email {
+      font-size: 11.5px;
+      color: var(--text-3);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .account-note {
+      font-size: 12px;
+      color: var(--text-2);
+      background: var(--bg);
+      border: 1px dashed var(--line-strong);
+      border-radius: 10px;
+      padding: 10px 12px;
+      line-height: 1.5;
+    }
+
+    /* ---------- FORM ---------- */
+
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      margin-top: 4px;
+    }
+
+    .auth-options {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--text-2);
+      margin-top: -2px;
+    }
+
+    .auth-options label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+    }
+
+    .auth-options input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--orange);
+      margin: 0;
+    }
+
+    .link-btn {
+      background: none;
+      border: 0;
+      padding: 0;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--orange-dark);
+      cursor: pointer;
+    }
+
+    .link-btn:hover {
+      text-decoration: underline;
+    }
+
+    .auth-submit {
+      width: 100%;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      margin-top: 4px;
+    }
+
+    .auth-msg {
+      font-size: 12.5px;
+      border-radius: 9px;
+      padding: 9px 11px;
+      line-height: 1.5;
+    }
+
+    .auth-msg.error {
+      background: var(--red-soft);
+      color: var(--red);
+      border: 1px solid #f6c9c9;
+    }
+
+    .auth-msg.ok {
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid #bfe8d8;
+    }
+
+    .auth-foot {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--text-3);
+    }
+
+    .auth-foot a {
+      color: var(--text-2);
+      font-weight: 600;
+    }
+
+    .auth-foot a:hover {
+      color: var(--orange-dark);
+    }
+
+    /* ---------- SMALL SCREENS ---------- */
+
+    @media (max-width: 900px) {
+      .auth-shell {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .auth-brand {
+        padding: 26px 24px;
+      }
+
+      .auth-brand-list,
+      .auth-brand-foot {
+        display: none;
+      }
+
+      .auth-brand h1 {
+        font-size: 18px;
+        margin-top: 12px;
+      }
+
+      .auth-main {
+        padding: 24px 16px 40px;
+      }
+
+      .auth-card {
+        padding: 24px 20px;
+        box-shadow: var(--shadow);
+      }
+    }
+  </style>
+</head>
+
+<body class="auth-page">
+
+  <div class="auth-shell">
+
+    <!-- ============================================================
+         BRAND PANEL
+         ============================================================ -->
+    <aside class="auth-brand">
+      <div class="auth-brand-mark">C1</div>
+      <h1>Class One</h1>
+      <p class="auth-brand-sub">Business Management System</p>
+
+      <ul class="auth-brand-list">
+        <li>Record sales and expenses in one place.</li>
+        <li>Track stock and supplier purchases.</li>
+        <li>Give every team member the right access.</li>
+      </ul>
+
+      <p class="auth-brand-foot">Staff access only. Accounts are made by the owner.</p>
+    </aside>
+
+
+    <!-- ============================================================
+         SIGN IN FORM
+         ============================================================ -->
+    <main class="auth-main">
+      <div class="auth-card">
+
+        <h2>Sign in</h2>
+        <p class="auth-card-sub">Choose your account, then enter your password.</p>
+
+        <div class="auth-step"><span>1</span> Your account</div>
+
+        <div class="account-list" id="account-list">
+          <p class="account-note">Loading accounts…</p>
+        </div>
+
+        <div class="auth-step"><span>2</span> Your password</div>
+
+        <form class="auth-form" id="login-form" autocomplete="on">
+
+          <div class="field">
+            <label for="email">Email address</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="name@example.com"
+              autocomplete="username"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            >
+          </div>
+
+          <div class="auth-options">
+            <label>
+              <input type="checkbox" id="remember" checked>
+              Keep me signed in
+            </label>
+
+            <button type="button" class="link-btn" id="reset-password">Forgot password?</button>
+          </div>
+
+          <div class="auth-msg error" id="login-msg" hidden></div>
+
+          <button type="submit" class="btn btn-primary auth-submit" id="login-submit">
+            Sign in
+          </button>
+
+        </form>
+
+        <div class="auth-foot">
+          <span>No account yet? Ask the owner to add you.</span>
+          <a href="index.html">Back to website</a>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js";
+
+    import {
+      getAuth,
+      setPersistence,
+      browserLocalPersistence,
+      browserSessionPersistence,
+      signInWithEmailAndPassword,
+      sendPasswordResetEmail
+    } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
+
+    import {
+      getFirestore,
+      collection,
+      getDocs
+    } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js";
+
+
+    /* Same project as the rest of the website. */
+    const firebaseConfig = {
+      apiKey: "AIzaSyAQBRnfmZIP_Ahk0WiyoKqf87NTaggt4vI",
+      authDomain: "class-one-263aa.firebaseapp.com",
+      projectId: "class-one-263aa",
+      storageBucket: "class-one-263aa.firebasestorage.app",
+      messagingSenderId: "534348284001",
+      appId: "1:534348284001:web:1730328fec2eb21bc3ea20"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+
+    /* ---------- SMALL HELPERS ---------- */
+
+    const listEl = document.getElementById("account-list");
+    const emailEl = document.getElementById("email");
+    const passwordEl = document.getElementById("password");
+    const rememberEl = document.getElementById("remember");
+    const form = document.getElementById("login-form");
+    const submitBtn = document.getElementById("login-submit");
+    const msgEl = document.getElementById("login-msg");
+    const resetBtn = document.getElementById("reset-password");
+
+    let selectedEmail = "";
+
+    function esc(value) {
+      return String(value === undefined || value === null ? "" : value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function initials(text) {
+      const clean = String(text || "").trim();
+      if (!clean) return "?";
+      const parts = clean.split(/[\s._-]+/).filter(Boolean);
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function showMessage(text, kind) {
+      if (!text) {
+        msgEl.hidden = true;
+        msgEl.textContent = "";
+        return;
+      }
+      msgEl.hidden = false;
+      msgEl.className = "auth-msg " + (kind || "error");
+      msgEl.textContent = text;
+    }
+
+
+    /* ---------- ACCOUNT LIST ---------- */
+
+    /* One card per email address. An unused invite and the real staff
+       record can share the same email, so duplicates are merged. */
+    function mergeAccounts(docs) {
+      const byEmail = new Map();
+
+      docs.forEach((snapshot) => {
+        const data = snapshot.data() || {};
+        const email = String(data.email || "").trim().toLowerCase();
+        if (!email) return;
+
+        const existing = byEmail.get(email);
+
+        if (!existing) {
+          byEmail.set(email, {
+            email: email,
+            name: String(data.name || "").trim(),
+            active: data.active !== false
+          });
+          return;
+        }
+
+        if (!existing.name && data.name) existing.name = String(data.name).trim();
+        if (data.active !== false) existing.active = true;
+      });
+
+      return [...byEmail.values()]
+        .filter((account) => account.active)
+        .sort((a, b) => (a.name || a.email).localeCompare(b.name || b.email));
+    }
+
+    function renderAccounts(accounts) {
+      if (!accounts.length) {
+        listEl.innerHTML = `
+          <p class="account-note">
+            No team accounts are listed yet. Type your email and password below,
+            or ask the owner to add you in Staff.
+          </p>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = accounts
+        .map((account) => `
+            <button type="button" class="account-card" data-email="${esc(account.email)}"
+              aria-pressed="${account.email === selectedEmail ? "true" : "false"}">
+              <span class="account-avatar">${esc(initials(account.name || account.email))}</span>
+              <span class="account-text">
+                <strong>${esc(account.name || account.email)}</strong>
+                <span class="account-email">${esc(account.email)}</span>
+              </span>
+            </button>
+        `)
+        .join("");
+    }
+
+    function markSelected() {
+      listEl.querySelectorAll(".account-card").forEach((card) => {
+        card.setAttribute(
+          "aria-pressed",
+          card.dataset.email === selectedEmail ? "true" : "false"
+        );
+      });
+    }
+
+    function selectAccount(email) {
+      selectedEmail = email;
+      emailEl.value = email;
+      markSelected();
+      passwordEl.focus();
+    }
+
+    listEl.addEventListener("click", (event) => {
+      const card = event.target.closest(".account-card");
+      if (!card) return;
+      showMessage("");
+      selectAccount(card.dataset.email);
+    });
+
+    /* Typing an email by hand cancels the chosen card. */
+    emailEl.addEventListener("input", () => {
+      const typed = emailEl.value.trim().toLowerCase();
+      if (typed !== selectedEmail) {
+        selectedEmail = "";
+        markSelected();
+      }
+    });
+
+
+    async function loadAccounts() {
+      try {
+        const snapshot = await getDocs(collection(db, "staff"));
+        renderAccounts(mergeAccounts(snapshot.docs));
+      } catch (error) {
+        console.warn("Account list could not be loaded", error);
+        renderAccounts([]);
+      }
+    }
+
+    loadAccounts();
+
+
+    /* ---------- SIGN IN ---------- */
+
+    function messageFor(error) {
+      const code = error && error.code ? String(error.code) : "";
+
+      switch (code) {
+        case "auth/invalid-credential":
+        case "auth/wrong-password":
+        case "auth/user-not-found":
+          return "That email and password do not match. Check your password and try again.";
+        case "auth/invalid-email":
+          return "Please enter a valid email address.";
+        case "auth/too-many-requests":
+          return "Too many tries. Please wait a few minutes and try again.";
+        case "auth/user-disabled":
+          return "This account is turned off. Ask the owner to turn it back on.";
+        case "auth/network-request-failed":
+          return "The internet connection failed. Check it and try again.";
+        default:
+          return (error && error.message) || "Sign in did not work. Please try again.";
+      }
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      showMessage("");
+
+      const email = emailEl.value.trim();
+      const password = passwordEl.value;
+
+      if (!email || !password) {
+        showMessage("Enter your email and password.");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Signing in…";
+
+      try {
+        await setPersistence(
+          auth,
+          rememberEl.checked ? browserLocalPersistence : browserSessionPersistence
+        );
+
+        await signInWithEmailAndPassword(auth, email, password);
+        window.location.href = "bms.html";
+
+      } catch (error) {
+        console.error("SIGN IN ERROR:", error);
+        showMessage(messageFor(error), "error");
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Sign in";
+      }
+    });
+
+
+    /* ---------- PASSWORD RESET ---------- */
+
+    resetBtn.addEventListener("click", async () => {
+      const email = emailEl.value.trim();
+
+      if (!email) {
+        showMessage("Choose your account first, or type your email address.");
+        return;
+      }
+
+      resetBtn.disabled = true;
+
+      try {
+        await sendPasswordResetEmail(auth, email);
+        showMessage("A reset link was sent to " + email + ". Check the inbox.", "ok");
+      } catch (error) {
+        console.error("PASSWORD RESET ERROR:", error);
+        showMessage(messageFor(error), "error");
+      } finally {
+        resetBtn.disabled = false;
+      }
+    });
+  </script>
+
+</body>
+
+</html>
