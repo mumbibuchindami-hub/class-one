@@ -348,21 +348,46 @@ function base(docSnap) {
   return { id: docSnap.id, ...data, _ts: tsOf(data) };
 }
 
+/* One line of a sale: product, quantity, unit price and line total. */
+function normalizeSaleItem(item) {
+  const raw = item || {};
+  const quantity = num(raw.quantity !== undefined ? raw.quantity : raw.qty) || 1;
+  const price = num(raw.price !== undefined ? raw.price : raw.unitPrice);
+  const rawTotal = Number(raw.total);
+  const total = Number.isFinite(rawTotal) ? rawTotal : quantity * price;
+  return {
+    productId: raw.productId ? String(raw.productId) : "",
+    product: String(raw.product || raw.name || raw.item || "Item"),
+    quantity,
+    price,
+    total
+  };
+}
+
 function normalizeSale(docSnap) {
   const s = base(docSnap);
-  const quantity = num(s.quantity);
-  const price = num(s.price);
-  let total = Number(s.total);
-  if (!Number.isFinite(total)) total = quantity * price;
+  let items = Array.isArray(s.items) ? s.items.map(normalizeSaleItem) : [];
+  /* Older sales hold one product only. Build the item list from them. */
+  if (!items.length) {
+    items = [normalizeSaleItem({
+      productId: s.productId, product: s.product, quantity: s.quantity, price: s.price, total: s.total
+    })];
+  }
+  const quantity = items.reduce((sum, item) => sum + item.quantity, 0);
+  const itemsTotal = items.reduce((sum, item) => sum + item.total, 0);
+  const storedTotal = Number(s.total);
+  const storedPrice = Number(s.price);
   return {
     ...s,
-    product: String(s.product || "Sale"),
-    productId: s.productId ? String(s.productId) : "",
+    items,
+    itemCount: items.length,
+    product: String(s.product || items.map((item) => item.product).join(", ") || "Sale"),
+    productId: s.productId ? String(s.productId) : (items[0].productId || ""),
     customer: String(s.customer || ""),
     payment: String(s.payment || "Cash"),
     quantity,
-    price,
-    total: Number.isFinite(total) ? total : 0,
+    price: Number.isFinite(storedPrice) ? storedPrice : items[0].price,
+    total: Number.isFinite(storedTotal) ? storedTotal : itemsTotal,
     date: String(s.date || ""),
     dateKey: dayKey(s.date),
     employee: String(s.employee || ""),
@@ -1104,12 +1129,16 @@ export function receiptHTML(sale) {
           </tr>
         </thead>
         <tbody>
+          ${(Array.isArray(sale.items) && sale.items.length
+            ? sale.items
+            : [normalizeSaleItem({ product: sale.product, quantity: sale.quantity, price: sale.price, total: sale.total })]
+          ).map((item) => `
           <tr>
-            <td>${esc(sale.product)}</td>
-            <td class="num">${sale.quantity}</td>
-            <td class="num">${esc(money(sale.price))}</td>
-            <td class="num">${esc(money(sale.total))}</td>
-          </tr>
+            <td>${esc(item.product)}</td>
+            <td class="num">${item.quantity}</td>
+            <td class="num">${esc(money(item.price))}</td>
+            <td class="num">${esc(money(item.total))}</td>
+          </tr>`).join("")}
         </tbody>
       </table>
 

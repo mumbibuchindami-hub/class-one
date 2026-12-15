@@ -76,9 +76,15 @@ export async function render(root) {
 
   /* ---- top products this month ---- */
   const monthSalesList = state.sales.filter((s) => s.dateKey && s.dateKey.slice(0, 7) === month);
-  const byProduct = groupBy(monthSalesList, (s) => s.product || "Other");
-  const topProducts = [...byProduct.entries()]
-    .map(([label, list]) => ({ label, value: sumBy(list, (s) => s.total) }))
+  const productTotals = new Map();
+  monthSalesList.forEach((sale) => {
+    (sale.items || []).forEach((item) => {
+      const label = item.product || "Other";
+      productTotals.set(label, (productTotals.get(label) || 0) + num(item.total));
+    });
+  });
+  const topProducts = [...productTotals.entries()]
+    .map(([label, value]) => ({ label, value }))
     .sort((a, b) => b.value - a.value)
     .slice(0, 5);
 

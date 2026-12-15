@@ -73,10 +73,12 @@ function expensesIn(range) {
 
 function cogsFor(sales) {
   return sales.reduce((total, sale) => {
-    const product = sale.productId
-      ? productById(sale.productId)
-      : state.products.find((p) => p.name === sale.product);
-    return total + (product ? num(product.buyPrice) * num(sale.quantity) : 0);
+    return total + (sale.items || []).reduce((lineSum, item) => {
+      const product = item.productId
+        ? productById(item.productId)
+        : state.products.find((p) => p.name === item.product);
+      return lineSum + (product ? num(product.buyPrice) * num(item.quantity) : 0);
+    }, 0);
   }, 0);
 }
 
