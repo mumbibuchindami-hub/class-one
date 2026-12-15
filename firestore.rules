@@ -15,6 +15,8 @@ rules_version = '2';
      stockMoves, activityLogs  - signed-in read/write
      staff                     - signed-in read/write
      settings/app              - signed-in read/write
+     creditCustomers, creditRecords, creditPayments
+                               - signed-in read/write
 
    NOTE: these rules check "is signed in", not "is an owner".
    Role permissions are enforced in the browser for now.
@@ -83,6 +85,19 @@ service cloud.firestore {
 
     // Activity trail.
     match /activityLogs/{logId} {
+      allow read, create, update, delete: if request.auth != null;
+    }
+
+    // Credit management: customers, credit records and payments.
+    match /creditCustomers/{customerId} {
+      allow read, create, update, delete: if request.auth != null;
+    }
+
+    match /creditRecords/{recordId} {
+      allow read, create, update, delete: if request.auth != null;
+    }
+
+    match /creditPayments/{paymentId} {
       allow read, create, update, delete: if request.auth != null;
     }
 

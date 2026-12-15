@@ -74,15 +74,15 @@ const ROLE_PERMISSIONS = {
   owner: [
     "dashboard", "sales", "sales.edit", "sales.delete", "expenses",
     "products", "inventory", "suppliers", "staff", "reports", "logs",
-    "settings", "profit", "expenses.edit"
+    "settings", "profit", "expenses.edit", "credit"
   ],
   manager: [
     "dashboard", "sales", "sales.edit", "sales.delete", "expenses",
     "expenses.edit", "products", "inventory", "suppliers", "staff",
-    "reports", "logs", "profit"
+    "reports", "logs", "profit", "credit"
   ],
   cashier: [
-    "dashboard", "sales", "products"
+    "dashboard", "sales", "products", "credit"
   ],
   stock: [
     "dashboard", "products", "inventory", "suppliers"
@@ -129,6 +129,9 @@ export const state = {
   purchases: [],
   stockMoves: [],
   logs: [],
+  creditCustomers: [],
+  creditRecords: [],
+  creditPayments: [],
   settings: { ...DEFAULT_SETTINGS },
   loaded: false
 };
@@ -313,7 +316,8 @@ export const ICONS = {
   box: '<path d="M3 8l9-5 9 5v9l-9 5-9-5z"/><path d="M3 8l9 5 9-5"/>',
   user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>',
   receipt: '<path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/>',
-  warning: '<path d="M12 3l9 16H3z"/><path d="M12 9v5M12 17h.01"/>'
+  warning: '<path d="M12 3l9 16H3z"/><path d="M12 9v5M12 17h.01"/>',
+  credit: '<path d="M2.5 7h19v12h-19z"/><path d="M2.5 7l2.5-3h14l2.5 3"/><path d="M15 13h3"/><path d="M6 13h4"/>'
 };
 
 export function icon(name, size) {
@@ -474,6 +478,78 @@ function normalizeLog(docSnap) {
 }
 
 
+/* Credit management: customers, credit records and their payments. */
+function normalizeCreditCustomer(docSnap) {
+  const c = base(docSnap);
+  return {
+    ...c,
+    name: String(c.name || "Customer"),
+    type: String(c.type || "individual").toLowerCase(),
+    contact: String(c.contact || ""),
+    phone: String(c.phone || ""),
+    email: String(c.email || ""),
+    address: String(c.address || ""),
+    notes: String(c.notes || ""),
+    active: c.active !== false
+  };
+}
+
+function normalizeCreditItem(item) {
+  const raw = item || {};
+  const qty = num(raw.qty !== undefined ? raw.qty : raw.quantity) || 1;
+  const price = num(raw.price !== undefined ? raw.price : raw.unitPrice);
+  const amount = raw.amount !== undefined ? num(raw.amount) : qty * price;
+  return {
+    name: String(raw.name || raw.item || "Item"),
+    qty,
+    price,
+    amount: qty * price || amount
+  };
+}
+
+function normalizeCreditRecord(docSnap) {
+  const r = base(docSnap);
+  let items = Array.isArray(r.items) ? r.items.map(normalizeCreditItem) : [];
+  if (!items.length && r.itemsText) {
+    items = String(r.itemsText).split(/\n|,/).map((s) => s.trim()).filter(Boolean)
+      .map((name) => ({ name, qty: 1, price: 0, amount: 0 }));
+  }
+  const fallbackTotal = items.reduce((total, item) => total + item.amount, 0);
+  const total = r.total !== undefined && Number.isFinite(Number(r.total)) ? Number(r.total) : fallbackTotal;
+  const fallbackDate = isoDate(new Date(tsOf(r) || Date.now()));
+  return {
+    ...r,
+    customerId: String(r.customerId || ""),
+    customerName: String(r.customerName || ""),
+    items,
+    itemsText: items.map((i) => `${i.name} x${i.qty}`).join(", "),
+    total,
+    date: String(r.date || fallbackDate),
+    dateKey: dayKey(r.date) || fallbackDate,
+    dueDate: dayKey(r.dueDate),
+    notes: String(r.notes || ""),
+    employee: String(r.employee || "")
+  };
+}
+
+function normalizeCreditPayment(docSnap) {
+  const p = base(docSnap);
+  const fallbackDate = isoDate(new Date(tsOf(p) || Date.now()));
+  return {
+    ...p,
+    customerId: String(p.customerId || ""),
+    recordId: String(p.recordId || ""),
+    amount: num(p.amount),
+    method: String(p.method || "Cash"),
+    date: String(p.date || fallbackDate),
+    dateKey: dayKey(p.date) || fallbackDate,
+    note: String(p.note || ""),
+    receipt: String(p.receipt || ""),
+    employee: String(p.employee || "")
+  };
+}
+
+
 /* ============================================================
    LOADING
    ============================================================ */
@@ -489,7 +565,8 @@ async function readCollection(name, normalizer) {
 }
 
 export async function loadAll() {
-  const [sales, expenses, products, suppliers, staff, purchases, stockMoves, logs] = await Promise.all([
+  const [sales, expenses, products, suppliers, staff, purchases, stockMoves, logs,
+    creditCustomers, creditRecords, creditPayments] = await Promise.all([
     readCollection("sales", normalizeSale),
     readCollection("expenses", normalizeExpense),
     readCollection("products", normalizeProduct),
@@ -497,7 +574,10 @@ export async function loadAll() {
     readCollection("staff", normalizeStaff),
     readCollection("purchases", normalizePurchase),
     readCollection("stockMoves", normalizeStockMove),
-    readCollection("activityLogs", normalizeLog)
+    readCollection("activityLogs", normalizeLog),
+    readCollection("creditCustomers", normalizeCreditCustomer),
+    readCollection("creditRecords", normalizeCreditRecord),
+    readCollection("creditPayments", normalizeCreditPayment)
   ]);
 
   state.sales = sales;
@@ -508,6 +588,9 @@ export async function loadAll() {
   state.purchases = purchases;
   state.stockMoves = stockMoves;
   state.logs = logs;
+  state.creditCustomers = creditCustomers;
+  state.creditRecords = creditRecords;
+  state.creditPayments = creditPayments;
 
   try {
     const snap = await getDoc(doc(db, "settings", "app"));

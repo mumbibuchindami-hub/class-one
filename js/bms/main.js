@@ -60,6 +60,10 @@ const ROUTES = {
     label: "Suppliers", sub: "Who you buy stock from", perm: "suppliers", icon: "suppliers", group: "Operations",
     load: () => import("./views/suppliers.js")
   },
+  credit: {
+    label: "Credit", sub: "Customer credit, payments and balances", perm: "credit", icon: "credit", group: "Operations",
+    load: () => import("./views/credit.js")
+  },
   staff: {
     label: "Staff", sub: "Team members and their roles", perm: "staff", icon: "staff", group: "People",
     load: () => import("./views/staff.js")
