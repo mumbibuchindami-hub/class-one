@@ -1,36 +1,45 @@
 /* ============================================================
    CLASS ONE — BUSINESS MANAGEMENT SYSTEM
    Design system
-   Orange primary · light grey canvas · charcoal sidebar
+   Red primary #D90000 · light grey canvas #F3F3F3 · charcoal sidebar #292929
+   Deep black #111111 · white #FFFFFF
    ============================================================ */
 
 :root {
-  --orange: #f97316;
-  --orange-dark: #ea580c;
-  --orange-soft: #fff2e8;
-  --orange-line: #fed7aa;
+  /* Official Class One palette */
+  --red: #d90000;
+  --red-dark: #b00000;
+  --red-soft: #fdecec;
+  --red-line: #f5c2c2;
+  --black: #111111;
+  --white: #ffffff;
+  --light-grey: #f3f3f3;
 
-  --charcoal: #1c2129;
-  --charcoal-2: #242a34;
-  --charcoal-3: #2f3642;
+  /* Legacy accent names now point at the red theme */
+  --orange: var(--red);
+  --orange-dark: var(--red-dark);
+  --orange-soft: var(--red-soft);
+  --orange-line: var(--red-line);
 
-  --bg: #f4f6f9;
+  --charcoal: #292929;
+  --charcoal-2: #333333;
+  --charcoal-3: #3d3d3d;
+
+  --bg: #f3f3f3;
   --card: #ffffff;
-  --line: #e6e9ef;
-  --line-strong: #d6dbe4;
+  --line: #e4e4e4;
+  --line-strong: #d2d2d2;
 
-  --text: #171c24;
-  --text-2: #5a6473;
-  --text-3: #8b95a5;
+  --text: #111111;
+  --text-2: #555555;
+  --text-3: #858585;
 
   --green: #12855c;
   --green-soft: #e7f7f0;
-  --red: #cf3b3b;
-  --red-soft: #fdecec;
   --amber: #b7791f;
   --amber-soft: #fdf4e3;
-  --blue: #2563ab;
-  --blue-soft: #eaf2fd;
+  --blue: #292929;
+  --blue-soft: #f3f3f3;
 
   --radius: 14px;
   --radius-sm: 9px;
@@ -120,7 +129,7 @@ a {
   inset: 0;
   display: grid;
   place-items: center;
-  background: linear-gradient(160deg, #1c2129 0%, #2b323d 100%);
+  background: linear-gradient(160deg, #111111 0%, #292929 100%);
   z-index: 60;
   padding: 24px;
 }
@@ -287,7 +296,7 @@ a {
   background: var(--orange);
   color: #fff;
   font-weight: 600;
-  box-shadow: 0 4px 14px rgba(249, 115, 22, .3);
+  box-shadow: 0 4px 14px rgba(217, 0, 0, .28);
 }
 
 .nav-item.active svg {
@@ -772,7 +781,7 @@ a {
 .btn-primary {
   background: var(--orange);
   color: #fff;
-  box-shadow: 0 2px 8px rgba(249, 115, 22, .25);
+  box-shadow: 0 2px 8px rgba(217, 0, 0, .22);
 }
 
 .btn-primary:hover:not(:disabled) {
@@ -796,7 +805,7 @@ a {
 }
 
 .btn-soft:hover:not(:disabled) {
-  background: #ffe6d5;
+  background: var(--red-line);
 }
 
 .btn-danger {
@@ -918,7 +927,7 @@ input:focus,
 select:focus,
 textarea:focus {
   border-color: var(--orange);
-  box-shadow: 0 0 0 3px rgba(249, 115, 22, .14);
+  box-shadow: 0 0 0 3px rgba(217, 0, 0, .16);
 }
 
 input:disabled,
@@ -1139,7 +1148,7 @@ td.num {
 .badge.blue {
   background: var(--blue-soft);
   color: var(--blue);
-  border-color: #cfe0f7;
+  border-color: #d9d9d9;
 }
 
 .badge.dot::before {
@@ -1162,14 +1171,14 @@ td.num {
   border-radius: var(--radius-sm);
   border: 1px solid var(--orange-line);
   background: var(--orange-soft);
-  color: #8a3f0d;
+  color: #8a1515;
   font-size: 13px;
 }
 
 .alert.info {
   background: var(--blue-soft);
-  border-color: #cfe0f7;
-  color: #1c4f8f;
+  border-color: #d9d9d9;
+  color: #292929;
 }
 
 .alert.warn {
@@ -1180,8 +1189,8 @@ td.num {
 
 .alert.danger {
   background: var(--red-soft);
-  border-color: #f7cdcd;
-  color: #942626;
+  border-color: var(--red-line);
+  color: #8a0f0f;
 }
 
 .alert svg {

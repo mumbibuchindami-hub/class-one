@@ -971,7 +971,7 @@ export function areaChart(points, opts) {
   values.forEach((v, i) => {
     if (points.length > 20 && i % 2 !== 0) return;
     dots += `<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="2.6" fill="#fff" ` +
-      `stroke="${options.color || "#f97316"}" stroke-width="2"/>`;
+      `stroke="${options.color || "#d90000"}" stroke-width="2"/>`;
   });
 
   let comparePath = "";
@@ -990,14 +990,14 @@ export function areaChart(points, opts) {
       <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Sales performance chart">
         <defs>
           <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="${options.color || "#f97316"}" stop-opacity="0.28"/>
-            <stop offset="100%" stop-color="${options.color || "#f97316"}" stop-opacity="0.02"/>
+            <stop offset="0%" stop-color="${options.color || "#d90000"}" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="${options.color || "#d90000"}" stop-opacity="0.02"/>
           </linearGradient>
         </defs>
         ${grid}
         <path d="${area}" fill="url(#areaFill)"/>
         ${comparePath}
-        <path d="${line}" fill="none" stroke="${options.color || "#f97316"}" stroke-width="2.4"
+        <path d="${line}" fill="none" stroke="${options.color || "#d90000"}" stroke-width="2.4"
           stroke-linejoin="round" stroke-linecap="round"/>
         ${dots}
         ${ticks}

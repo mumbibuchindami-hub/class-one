@@ -177,7 +177,7 @@ export async function render(root) {
               <p>Last 14 days</p>
             </div>
             <div class="chart-legend">
-              <span><i style="background:#f97316"></i> Sales</span>
+              <span><i style="background:#d90000"></i> Sales</span>
               ${showMoney ? `<span><i style="background:#94a3b8"></i> Expenses</span>` : ""}
             </div>
           </div>
